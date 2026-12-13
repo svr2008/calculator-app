@@ -1,0 +1,241 @@
+
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700&display=swap');
+
+:root {
+    --main-bg: #3a4663;
+    --keypad-bg: #232c43;
+    --display-bg: #181f32;
+    --text-color: #ffffff;
+    --key-bg: #eae3dc;
+    --key-shadow: #b4a597;
+    --key-text: #434a59;
+    --blue-bg: #647299;
+    --blue-shadow: #414e73;
+    --red-bg: #d03f2f;
+    --red-shadow: #93261a;
+    --equal-text: #ffffff;
+    --theme-dot: #d03f2f;
+}
+
+[data-theme="2"] {
+    --main-bg: #e6e6e6;
+    --keypad-bg: #d3cdcd;
+    --display-bg: #eeeeee;
+    --text-color: #36362c;
+    --key-bg: #e5e4e0;
+    --key-shadow: #a69d91;
+    --key-text: #35352c;
+    --blue-bg: #378187;
+    --blue-shadow: #1b5f65;
+    --red-bg: #c85401;
+    --red-shadow: #873900;
+    --equal-text: #ffffff;
+    --theme-dot: #c85401;
+}
+
+[data-theme="3"] {
+    --main-bg: #160628;
+    --keypad-bg: #1e0836;
+    --display-bg: #1e0836;
+    --text-color: #ffe53d;
+    --key-bg: #341c4f;
+    --key-shadow: #881c9e;
+    --key-text: #ffe53d;
+    --blue-bg: #56077c;
+    --blue-shadow: #be15f4;
+    --red-bg: #00decf;
+    --red-shadow: #6cf9f2;
+    --equal-text: #1b2328;
+    --theme-dot: #00decf;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--main-bg);
+    color: var(--text-color);
+    font-family: 'League Spartan', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    transition: background 0.3s;
+}
+
+.calculator-container {
+    width: 100%;
+    max-width: 540px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.theme-control {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.theme-switch {
+    width: 72px;
+}
+
+.theme-numbers {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 5px;
+}
+
+.theme-numbers button {
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.theme-track {
+    background: var(--keypad-bg);
+    height: 25px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+}
+
+.theme-dot {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    border: none;
+    background: var(--theme-dot);
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.display {
+    width: 100%;
+    min-height: 115px;
+    background: var(--display-bg);
+    border-radius: 10px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px 30px;
+    font-size: clamp(32px, 7vw, 48px);
+    font-weight: 700;
+    overflow: hidden;
+    word-break: break-all;
+}
+
+.buttons {
+    background: var(--keypad-bg);
+    border-radius: 10px;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.key {
+    min-height: 60px;
+    border: none;
+    border-radius: 8px;
+    background: var(--key-bg);
+    box-shadow: 0 4px var(--key-shadow);
+    color: var(--key-text);
+    font-family: inherit;
+    font-size: 32px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+.key:hover {
+    filter: brightness(1.15);
+}
+
+.key:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.delete,
+.reset {
+    background: var(--blue-bg);
+    box-shadow: 0 4px var(--blue-shadow);
+    color: white;
+    font-size: 22px;
+}
+
+.reset {
+    grid-column: span 2;
+}
+
+.equal {
+    grid-column: span 2;
+    background: var(--red-bg);
+    box-shadow: 0 4px var(--red-shadow);
+    color: var(--equal-text);
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 24px;
+    }
+
+    .header {
+        margin-bottom: 30px;
+    }
+
+    .display {
+        min-height: 90px;
+        padding: 15px 20px;
+        margin-bottom: 20px;
+    }
+
+    .buttons {
+        padding: 24px;
+        gap: 15px;
+    }
+
+    .key {
+        min-height: 60px;
+        font-size: 27px;
+    }
+
+    .delete,
+    .reset {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 350px) {
+    .buttons {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .key {
+        min-height: 52px;
+        font-size: 23px;
+    }
+}

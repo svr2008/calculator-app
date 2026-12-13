@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="calculator-container">
+
+        <header class="header">
+            <h1>Calculator</h1>
+
+            <div class="theme-control">
+                <span>THEME</span>
+
+                <div class="theme-switch">
+                    <div class="theme-numbers">
+                        <button data-theme="1">1</button>
+                        <button data-theme="2">2</button>
+                        <button data-theme="3">3</button>
+                    </div>
+
+                    <div class="theme-track">
+                        <button class="theme-dot" id="themeDot"></button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="display" id="display">
+            0
+        </section>
+
+        <section class="buttons">
+
+            <button class="key" data-value="7">7</button>
+            <button class="key" data-value="8">8</button>
+            <button class="key" data-value="9">9</button>
+            <button class="key delete" data-action="delete">DEL</button>
+
+            <button class="key" data-value="4">4</button>
+            <button class="key" data-value="5">5</button>
+            <button class="key" data-value="6">6</button>
+            <button class="key" data-operator="+">+</button>
+
+            <button class="key" data-value="1">1</button>
+            <button class="key" data-value="2">2</button>
+            <button class="key" data-value="3">3</button>
+            <button class="key" data-operator="-">-</button>
+
+            <button class="key" data-value=".">.</button>
+            <button class="key" data-value="0">0</button>
+            <button class="key" data-operator="/">/</button>
+            <button class="key" data-operator="*">x</button>
+
+            <button class="key reset" data-action="reset">RESET</button>
+            <button class="key equal" data-action="calculate">=</button>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
